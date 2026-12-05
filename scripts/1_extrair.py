@@ -16,10 +16,9 @@ Rode da pasta raiz do projeto:  python scripts/1_extrair.py
 import zipfile
 from pathlib import Path
 
+import config
 import gdown
 import pandas as pd
-
-import config
 from banco import BancoMySQL
 
 
@@ -98,10 +97,10 @@ def carregar_csv(banco, caminho_csv, tabela):
     total = 0
     with pd.read_csv(
         caminho_csv,
-        sep=config.CSV_SEPARADOR,       # colunas separadas por ";"
-        encoding=config.CSV_ENCODING,   # acentuacao dos arquivos do governo
-        dtype=str,                      # tudo como texto (camada RAW)
-        keep_default_na=False,          # campo vazio continua "" (nao NaN)
+        sep=config.CSV_SEPARADOR,  # colunas separadas por ";"
+        encoding=config.CSV_ENCODING,  # acentuacao dos arquivos do governo
+        dtype=str,  # tudo como texto (camada RAW)
+        keep_default_na=False,  # campo vazio continua "" (nao NaN)
         chunksize=config.TAMANHO_BLOCO,  # le em pedacos para poupar memoria
     ) as pedacos:
         for pedaco in pedacos:
@@ -139,8 +138,9 @@ def main():
         print("Proximo passo: python scripts/2_transformar.py")
 
     except zipfile.BadZipFile:
-        print("ERRO: o arquivo .zip esta corrompido. Apague a pasta data/ "
-              "e rode de novo.")
+        print(
+            "ERRO: o arquivo .zip esta corrompido. Apague a pasta data/ e rode de novo."
+        )
     except Exception as erro:  # qualquer outro problema
         print(f"ERRO na extracao: {erro}")
     finally:
